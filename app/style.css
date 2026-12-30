@@ -1,0 +1,33 @@
+/* Dark "space" theme */
+.stApp {
+  background:
+    radial-gradient(1px 1px at 20% 30%, #fff8 50%, transparent 51%),
+    radial-gradient(1px 1px at 70% 80%, #fff6 50%, transparent 51%),
+    radial-gradient(1.5px 1.5px at 40% 70%, #fff7 50%, transparent 51%),
+    radial-gradient(1px 1px at 85% 20%, #fff9 50%, transparent 51%),
+    radial-gradient(1px 1px at 10% 85%, #fff5 50%, transparent 51%),
+    radial-gradient(ellipse at top, #1b2350 0%, #0b0f24 55%, #05060f 100%);
+  background-size: 400px 400px, 300px 300px, 500px 500px, 350px 350px, 450px 450px, 100% 100%;
+  background-attachment: fixed;
+}
+section[data-testid="stSidebar"] { background: rgba(8, 10, 28, 0.92); border-right: 1px solid #2a2f5a; }
+h1, h2, h3 { letter-spacing: 0.5px; }
+div[data-testid="stForm"] { background: rgba(15, 20, 50, 0.55); border-color: #2a2f5a; }
+.verdict { border-radius: 18px; padding: 22px 28px; margin-bottom: 12px; border: 2px solid; }
+.verdict.planet { background: rgba(76, 201, 240, 0.12); border-color: #4cc9f0; }
+.verdict.fake   { background: rgba(247, 37, 133, 0.12); border-color: #f72585; }
+.verdict.unsure { background: rgba(255, 209, 102, 0.12); border-color: #ffd166; }
+.vlabel { text-transform: uppercase; font-size: 0.85rem; opacity: 0.7; letter-spacing: 2px; }
+.vword  { font-size: 3rem; font-weight: 800; line-height: 1.15; }
+.verdict.planet .vword { color: #4cc9f0; }
+.verdict.fake .vword   { color: #f72585; }
+.verdict.unsure .vword { color: #ffd166; }
+.vsub   { font-size: 1.05rem; opacity: 0.9; margin-top: 6px; }
+.chips { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip  { background: rgba(20, 26, 58, 0.8); border: 1px solid #2a2f5a; border-radius: 12px; padding: 8px 14px; }
+.chip span { display: block; font-size: 0.75rem; opacity: 0.7; text-transform: uppercase; letter-spacing: 1px; }
+.chip b { font-size: 1.05rem; }
+.badge { font-size: 0.8rem; padding: 3px 10px; border-radius: 10px; margin-left: 10px; letter-spacing: 0.5px; text-transform: none; }
+.badge.ok    { background: #1b4332; color: #95d5b2; }
+.badge.warn  { background: #5c4400; color: #ffd166; }
+.badge.alien { background: #3c096c; color: #e0aaff; }

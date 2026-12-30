@@ -1,0 +1,422 @@
+{
+  "features": [
+    "koi_period",
+    "koi_duration",
+    "koi_depth",
+    "koi_prad",
+    "koi_teq",
+    "koi_insol",
+    "koi_impact",
+    "koi_model_snr",
+    "koi_steff",
+    "koi_slogg",
+    "koi_srad",
+    "koi_kepmag"
+  ],
+  "models": {
+    "Logistic Regression": {
+      "knob": "Regularisation C",
+      "configs": {
+        "Tuned (best CV)": {
+          "file": "logistic_regression__tuned_(best_cv).joblib",
+          "params": {
+            "C": 100,
+            "class_weight": null
+          },
+          "cv_roc_auc": 0.8578065237629809
+        },
+        "Regularisation C = 0.01": {
+          "file": "logistic_regression__regularisation_c_=_0.01.joblib",
+          "params": {
+            "C": 0.01,
+            "class_weight": null
+          },
+          "cv_roc_auc": 0.8155746081234589
+        },
+        "Regularisation C = 1": {
+          "file": "logistic_regression__regularisation_c_=_1.joblib",
+          "params": {
+            "C": 1,
+            "class_weight": null
+          },
+          "cv_roc_auc": 0.8564135125793342
+        }
+      },
+      "test": {
+        "accuracy": 0.776414451261077,
+        "precision": 0.688135593220339,
+        "recall": 0.7381818181818182,
+        "f1": 0.712280701754386,
+        "roc_auc": 0.8600059482502229
+      }
+    },
+    "KNN": {
+      "knob": "Neighbours k",
+      "configs": {
+        "Tuned (best CV)": {
+          "file": "knn__tuned_(best_cv).joblib",
+          "params": {
+            "n_neighbors": 21,
+            "p": 2,
+            "weights": "distance"
+          },
+          "cv_roc_auc": 0.9606399930382207
+        },
+        "Neighbours k = 5": {
+          "file": "knn__neighbours_k_=_5.joblib",
+          "params": {
+            "n_neighbors": 5,
+            "p": 2,
+            "weights": "distance"
+          },
+          "cv_roc_auc": 0.9510768853263981
+        },
+        "Neighbours k = 51": {
+          "file": "knn__neighbours_k_=_51.joblib",
+          "params": {
+            "n_neighbors": 51,
+            "p": 2,
+            "weights": "distance"
+          },
+          "cv_roc_auc": 0.9572612298981387
+        }
+      },
+      "test": {
+        "accuracy": 0.9168370824812543,
+        "precision": 0.8519736842105263,
+        "recall": 0.9418181818181818,
+        "f1": 0.8946459412780656,
+        "roc_auc": 0.964430455041142
+      }
+    },
+    "SVM": {
+      "knob": "Margin penalty C",
+      "configs": {
+        "Tuned (best CV)": {
+          "file": "svm__tuned_(best_cv).joblib",
+          "params": {
+            "gamma": 0.1,
+            "class_weight": null,
+            "C": 30
+          },
+          "cv_roc_auc": 0.9757311720093872
+        },
+        "Margin penalty C = 0.3": {
+          "file": "svm__margin_penalty_c_=_0.3.joblib",
+          "params": {
+            "gamma": 0.1,
+            "class_weight": null,
+            "C": 0.3
+          },
+          "cv_roc_auc": 0.9664656133076626
+        },
+        "Margin penalty C = 3": {
+          "file": "svm__margin_penalty_c_=_3.joblib",
+          "params": {
+            "gamma": 0.1,
+            "class_weight": null,
+            "C": 3
+          },
+          "cv_roc_auc": 0.9733492803095896
+        }
+      },
+      "test": {
+        "accuracy": 0.9277436946148603,
+        "precision": 0.8867595818815331,
+        "recall": 0.9254545454545454,
+        "f1": 0.905693950177936,
+        "roc_auc": 0.9780787151779518
+      }
+    },
+    "Random Forest": {
+      "knob": "Max tree depth",
+      "configs": {
+        "Tuned (best CV)": {
+          "file": "random_forest__tuned_(best_cv).joblib",
+          "params": {
+            "min_samples_leaf": 1,
+            "max_features": 0.5,
+            "max_depth": null,
+            "class_weight": "balanced"
+          },
+          "cv_roc_auc": 0.9712207375136103
+        },
+        "Max tree depth = 6": {
+          "file": "random_forest__max_tree_depth_=_6.joblib",
+          "params": {
+            "min_samples_leaf": 1,
+            "max_features": 0.5,
+            "max_depth": 6,
+            "class_weight": "balanced"
+          },
+          "cv_roc_auc": 0.957282675248545
+        },
+        "Max tree depth = 10": {
+          "file": "random_forest__max_tree_depth_=_10.joblib",
+          "params": {
+            "min_samples_leaf": 1,
+            "max_features": 0.5,
+            "max_depth": 10,
+            "class_weight": "balanced"
+          },
+          "cv_roc_auc": 0.9665452252628907
+        }
+      },
+      "test": {
+        "accuracy": 0.9250170415814588,
+        "precision": 0.8728813559322034,
+        "recall": 0.9363636363636364,
+        "f1": 0.9035087719298246,
+        "roc_auc": 0.9764310498661644
+      }
+    },
+    "XGBoost": {
+      "knob": "Max tree depth",
+      "configs": {
+        "Tuned (best CV)": {
+          "file": "xgboost__tuned_(best_cv).joblib",
+          "params": {
+            "subsample": 0.8,
+            "n_estimators": 400,
+            "min_child_weight": 1,
+            "max_depth": 7,
+            "learning_rate": 0.03,
+            "colsample_bytree": 0.8
+          },
+          "cv_roc_auc": 0.9768887759764298
+        },
+        "Max tree depth = 3": {
+          "file": "xgboost__max_tree_depth_=_3.joblib",
+          "params": {
+            "subsample": 0.8,
+            "n_estimators": 400,
+            "min_child_weight": 1,
+            "max_depth": 3,
+            "learning_rate": 0.03,
+            "colsample_bytree": 0.8
+          },
+          "cv_roc_auc": 0.9717528857057799
+        },
+        "Max tree depth = 5": {
+          "file": "xgboost__max_tree_depth_=_5.joblib",
+          "params": {
+            "subsample": 0.8,
+            "n_estimators": 400,
+            "min_child_weight": 1,
+            "max_depth": 5,
+            "learning_rate": 0.03,
+            "colsample_bytree": 0.8
+          },
+          "cv_roc_auc": 0.9759973044453665
+        }
+      },
+      "test": {
+        "accuracy": 0.9359236537150648,
+        "precision": 0.9028268551236749,
+        "recall": 0.9290909090909091,
+        "f1": 0.9157706093189965,
+        "roc_auc": 0.9806622385248339
+      }
+    }
+  },
+  "final_model": "XGBoost",
+  "seed": 42,
+  "train_rows": 5861,
+  "test_rows": 1467,
+  "reliability_report": {
+    "tau_final": 0.81,
+    "status_table": [
+      {
+        "status": "confident",
+        "test KOIs": 1218,
+        "share": 0.8302658486707567,
+        "accuracy": 0.9770114942528736
+      },
+      {
+        "status": "unsure",
+        "test KOIs": 232,
+        "share": 0.158145875937287,
+        "accuracy": 0.7112068965517241
+      },
+      {
+        "status": "unusual",
+        "test KOIs": 17,
+        "share": 0.011588275391956374,
+        "accuracy": 1.0
+      },
+      {
+        "status": "flagged (unsure or unusual)",
+        "test KOIs": 249,
+        "share": 0.16973415132924335,
+        "accuracy": 0.7309236947791165
+      }
+    ],
+    "calibration_table": [
+      {
+        "model": "Logistic Regression",
+        "ECE raw": 0.024886769653718183,
+        "ECE calibrated": 0.013525859767481942,
+        "Brier raw": 0.14719032675349578,
+        "Brier calibrated": 0.14687015746854085,
+        "accuracy raw": 0.776414451261077,
+        "accuracy calibrated": 0.7730061349693251
+      },
+      {
+        "model": "KNN",
+        "ECE raw": 0.0413832229215352,
+        "ECE calibrated": 0.022028059678885572,
+        "Brier raw": 0.06896384467347742,
+        "Brier calibrated": 0.06680989866030056,
+        "accuracy raw": 0.9168370824812543,
+        "accuracy calibrated": 0.9107021131561008
+      },
+      {
+        "model": "SVM",
+        "ECE raw": 0.014915874460978563,
+        "ECE calibrated": 0.0150684126747658,
+        "Brier raw": 0.051466533072073536,
+        "Brier calibrated": 0.051914529081302195,
+        "accuracy raw": 0.9277436946148603,
+        "accuracy calibrated": 0.9277436946148603
+      },
+      {
+        "model": "Random Forest",
+        "ECE raw": 0.029972733469666026,
+        "ECE calibrated": 0.017415495560614863,
+        "Brier raw": 0.056581223964250554,
+        "Brier calibrated": 0.05566236638457292,
+        "accuracy raw": 0.9250170415814588,
+        "accuracy calibrated": 0.9250170415814588
+      },
+      {
+        "model": "XGBoost",
+        "ECE raw": 0.019882019761576476,
+        "ECE calibrated": 0.014434574080482586,
+        "Brier raw": 0.048900948227603276,
+        "Brier calibrated": 0.04930480261531025,
+        "accuracy raw": 0.9359236537150648,
+        "accuracy calibrated": 0.9352419904567144
+      }
+    ],
+    "ood_table": [
+      {
+        "data": "training KOIs (by design ~1%)",
+        "share flagged unusual": 0.009384064152874936
+      },
+      {
+        "data": "test KOIs",
+        "share flagged unusual": 0.011588275391956374
+      },
+      {
+        "data": "unsolved candidates",
+        "share flagged unusual": 0.01014415376401495
+      },
+      {
+        "data": "synthetic: features mixed between KOIs",
+        "share flagged unusual": 0.15064758009543286
+      },
+      {
+        "data": "synthetic: one feature x10 or /10",
+        "share flagged unusual": 0.3783231083844581
+      }
+    ]
+  },
+  "shap_report": {
+    "perm_rank_corr": 0.9510489510489512,
+    "rf_rank_corr": 0.8321678321678322,
+    "faithfulness": [
+      {
+        "k": 1,
+        "features replaced": "top-k by SHAP",
+        "mean |change in P|": 0.17948152124881744,
+        "verdicts flipped": 0.175
+      },
+      {
+        "k": 1,
+        "features replaced": "random k",
+        "mean |change in P|": 0.03781753405928612,
+        "verdicts flipped": 0.0425
+      },
+      {
+        "k": 1,
+        "features replaced": "bottom-k by SHAP",
+        "mean |change in P|": 0.013032703660428524,
+        "verdicts flipped": 0.0125
+      },
+      {
+        "k": 3,
+        "features replaced": "top-k by SHAP",
+        "mean |change in P|": 0.41740578413009644,
+        "verdicts flipped": 0.455
+      },
+      {
+        "k": 3,
+        "features replaced": "random k",
+        "mean |change in P|": 0.11604292690753937,
+        "verdicts flipped": 0.115
+      },
+      {
+        "k": 3,
+        "features replaced": "bottom-k by SHAP",
+        "mean |change in P|": 0.029575789347290993,
+        "verdicts flipped": 0.025
+      }
+    ],
+    "stability": [
+      {
+        "test": "retrained, seed 1",
+        "top-3 agreement": 0.9288798000454442,
+        "rank corr.": 0.934274314642413
+      },
+      {
+        "test": "retrained, seed 7",
+        "top-3 agreement": 0.9227448307202908,
+        "rank corr.": 0.9275101176941668
+      },
+      {
+        "test": "retrained, seed 21",
+        "top-3 agreement": 0.9066121336059987,
+        "rank corr.": 0.9286064991586465
+      },
+      {
+        "test": "retrained, seed 99",
+        "top-3 agreement": 0.9336514428538968,
+        "rank corr.": 0.9392747674956267
+      },
+      {
+        "test": "retrained, seed 2024",
+        "top-3 agreement": 0.9361508748011816,
+        "rank corr.": 0.9311424771547472
+      },
+      {
+        "test": "inputs +-1% noise, repeat 1",
+        "top-3 agreement": 0.9497841399681889,
+        "rank corr.": 0.9509822147858958
+      },
+      {
+        "test": "inputs +-1% noise, repeat 2",
+        "top-3 agreement": 0.9502385821404228,
+        "rank corr.": 0.9490563969091578
+      },
+      {
+        "test": "inputs +-1% noise, repeat 3",
+        "top-3 agreement": 0.9536468984321745,
+        "rank corr.": 0.9508392085079204
+      }
+    ],
+    "global": {
+      "koi_prad": 1.3004586696624756,
+      "koi_model_snr": 0.899944543838501,
+      "koi_period": 0.7134577035903931,
+      "koi_depth": 0.5801323056221008,
+      "koi_duration": 0.577089250087738,
+      "koi_impact": 0.5318503379821777,
+      "koi_srad": 0.3782076835632324,
+      "koi_teq": 0.37353432178497314,
+      "koi_steff": 0.3150525987148285,
+      "koi_insol": 0.2756902575492859,
+      "koi_slogg": 0.1842292696237564,
+      "koi_kepmag": 0.10816413909196854
+    }
+  }
+}
