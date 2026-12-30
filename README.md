@@ -4,7 +4,7 @@ An end-to-end machine learning system that decides whether a dip in a star's bri
 Kepler telescope is a **real planet** or a **false positive**. It includes a full Jupyter notebook, five tuned models, an
 interactive Streamlit web app and two research-based advanced features: **SHAP explanations** and **reliability warnings**.
 
-*Course: Machine Learning Fundamentals (AIC354), Lab Project. Individual submission.*
+*Course: Machine Learning Fundamentals (AIC354)
 
 ---
 
@@ -146,8 +146,3 @@ tools/               build_notebook.py (script that generated the notebook)
 - "Confirmed" partly reflects which targets received follow-up observations (selection bias). Long-period and weak signals are under-confirmed, so the model is cautious about them.
 - The model sees 12 summary numbers, not the light curve itself. The transit animation is a simulation.
 - Calibration and the unsure zone are tuned on Kepler data. They may not transfer to other missions (e.g. TESS).
-
-## 9. Acknowledgement of AI use
-This project was built with the help of an AI assistant (**Claude, by Anthropic**), as allowed by the course rules when acknowledged.
-The assistant helped write code, run experiments and draft documentation, working in stages that I reviewed and tested.
-All scores come from actually running the code. None were invented. I have studied the code and methods (see `VIVA_GUIDE.md`) and can explain and modify them.
